@@ -1,0 +1,105 @@
+========================================================================
+HƯỚNG DẪN CÀI ĐẶT & VẬN HÀNH BOT QM5H v447 (BẢN 8M5 - SIÊU LÃI VỐN CENT)
+File bot: QM5H_v447_QuantSuperTurbo8M5.ex5
+========================================================================
+
+1. YÊU CẦU TÀI KHOẢN & MÔI TRƯỜNG CHẠY
+------------------------------------------------------------------------
+- Sàn khuyến nghị : Exness (tài khoản Standard Cent - đơn vị USC).
+- Cặp tiền        : XAUUSDc (Vàng Cent). Nếu sàn khác dùng ký hiệu khác
+                    cần hỏi lại Admin trước khi chạy.
+- Khung thời gian : BẮT BUỘC mở biểu đồ khung M15 (15 phút).
+- Đòn bẩy         : Từ 1:500 trở lên (khuyến nghị 1:500 hoặc Unlimited).
+- Vốn khởi điểm   : Vốn Cent nhỏ từ 1,000 USC (~10 USD) đến 10,000 USC
+                    (~100 USD). CHỈ dùng tiền nhàn rỗi chấp nhận rủi ro.
+- Hạ tầng         : Khuyến nghị chạy trên VPS 24/5 để tránh rớt mạng,
+                    tắt máy khi bot đang gồng hoặc nuôi lệnh sóng dài.
+- Lưu ý phiên bản : Bản gửi khách CHỈ chạy tài khoản Live/Demo có cấp
+                    License theo ID; chức năng Backtest / Strategy
+                    Tester đã được khóa.
+
+
+2. BƯỚC 1 — KÍCH HOẠT LICENSE (BẮT BUỘC TRƯỚC KHI KÉO BOT)
+------------------------------------------------------------------------
+1) Gửi số Account ID (số đăng nhập MT5) cho Admin kích hoạt trên hệ thống
+   License (trạng thái ACTIVE, đúng phiên bản 02B).
+2) Mở phần mềm MT5 trên máy / VPS:
+   - Vào menu: Tools -> Options -> chọn tab Expert Advisors.
+   - Tick chọn: [v] Allow algorithmic trading
+   - Tick chọn: [v] Allow WebRequest for listed URL
+   - Bấm vào ô dấu '+' xanh bên dưới và dán CHÍNH XÁC link sau:
+       https://docs.google.com
+   - Bấm OK để lưu lại.
+
+
+3. BƯỚC 2 — CÀI ĐẶT FILE BOT (.ex5) VÀO MT5
+------------------------------------------------------------------------
+1) Trong MT5, vào menu: File -> Open Data Folder.
+2) Mở tiếp theo đường dẫn: MQL5 -> Experts\
+3) Copy file QM5H_v447_QuantSuperTurbo8M5.ex5 vào thư mục MQL5\Experts\
+   (KHÔNG cần thêm file .set hay .bin — toàn bộ thông số đã nạp sẵn).
+4) Quay lại MT5, mở bảng Navigator (Ctrl + N), chuột phải vào mục
+   Expert Advisors -> bấm Refresh.
+5) Mở biểu đồ XAUUSDc và chuyển đúng về khung M15.
+6) Kéo thả QM5H_v447_QuantSuperTurbo8M5 từ Navigator vào biểu đồ XAUUSDc M15:
+   - Tab Common: tick chọn [v] Allow Algo Trading.
+   - Tab Inputs: giữ NGUYÊN MẶC ĐỊNH (không tự ý chỉnh thông số rủi ro).
+     * Mẹo: Nếu muốn xem bảng theo dõi trạng thái trên góc trái chart,
+       có thể đổi dòng cuối "InpShowDashboard" từ false -> true.
+   - Bấm OK.
+7) Kiểm tra thanh công cụ phía trên của MT5: nút "Algo Trading" phải sáng
+   màu xanh lá (và biểu tượng góc phải trên chart XAUUSDc M15 sáng xanh).
+
+
+4. CÁCH KIỂM TRA BOT ĐÃ HOẠT ĐỘNG ĐÚNG
+------------------------------------------------------------------------
+Mở tab "Experts" ở khung Toolbox phía dưới MT5. Nếu thấy 2 dòng gần nhất
+tương tự bên dưới là bot đã kích hoạt thành công:
+  - [QM5H LICENSE OK] Hop le: ... | ID=... | EA=02B
+  - [QM5H_DcaEA v4.00] Initialized on XAUUSDc | MagicBase=20264420 ...
+
+Lưu ý:
+- Hệ thống tự kiểm tra lại License định kỳ mỗi 6 giờ. Nếu ID hết hạn
+  hoặc bị khóa bởi Admin, bot sẽ tự ngắt.
+- Bot giao dịch theo nhịp sóng (cần đủ điều kiện cấu trúc H1/M15 mới
+  vào lệnh), có thể nhiều giờ hoặc cả phiên không vào lệnh mới là bình
+  thường.
+
+
+5. XỬ LÝ NHANH CÁC LỖI THƯỜNG GẶP (XEM Ở TAB EXPERTS / JOURNAL)
+------------------------------------------------------------------------
+- Báo lỗi "Err=4014" hoặc "chua bat Allow WebRequest":
+  -> Quên tick Allow WebRequest hoặc nhập sai URL https://docs.google.com
+     trong Tools -> Options -> Expert Advisors. Hãy làm lại Bước 1.
+- Báo "KHONG CO trong danh sach License" / "dang bi KHOA" / "HET HAN":
+  -> Gửi lại đúng số Account ID đang đăng nhập MT5 cho Admin mở quyền
+     hoặc gia hạn.
+- Bot không vào lệnh dù thị trường đang chạy:
+  -> Kiểm tra: (1) Nút Algo Trading đã xanh chưa; (2) Đã đúng chart
+     XAUUSDc khung M15 chưa; (3) Spread vàng lúc giao phiên/tin mạnh có
+     đang vượt ngưỡng an toàn (InpMaxSpreadPrice = 0.60) không.
+
+
+6. CẢNH BÁO RỦI RO & KỶ LUẬT QUẢN TRỊ VỐN (RẤT QUAN TRỌNG)
+------------------------------------------------------------------------
+Bản 8M5 được thiết kế cho mục tiêu LÃI KÉP CAO TRÊN TÀI KHOẢN CENT NHỎ:
+1) ĐẶC TÍNH SỤT GIẢM VỐN (DRAWDOWN):
+   - Bot thuộc trường phái bắt sóng lớn (kết hợp M15 + H1 + nhồi thuận
+     sóng có khóa hòa vốn) và sử dụng mức rủi ro cao để tăng tốc lãi kép.
+   - Khi thị trường đi ngang hoặc đảo chiều gắt, việc dính chuỗi nhiều
+     lệnh cắt lỗ (SL) liên tiếp hoặc sụt giảm vốn sâu (trong kiểm định
+     lịch sử Real Ticks 3 năm ghi nhận Balance DD ~65%, Equity DD tối đa
+     tới ~73%) là hiện tượng có thể xảy ra.
+   - Đã có sẵn các chốt chặn bảo vệ trong bot: lọc spread 0.60, ngưỡng
+     margin tối thiểu 200%, khóa lỗ ngày 30%, khóa lỗ tuần 48%.
+2) KỶ LUẬT BẮT BUỘC KHI CHẠY THẬT:
+   - MỖI TÀI KHOẢN CHỈ CHẠY 1 BOT: Không chạy kèm bot khác hoặc tự vào
+     lệnh tay trên cùng tài khoản để tránh chồng chéo margin.
+   - KHÔNG TỰ Ý ĐÓNG LỆNH TAY / TẮT BOT GIỮA CHUỖI SL: Việc tắt bot khi
+     đang dính 3-5 lệnh SL dễ làm bạn ăn trọn phần lỗ nhưng bỏ lỡ đúng
+     nhịp sóng lớn gỡ lỗ và tạo lãi mạnh ngay sau đó.
+   - NGUYÊN TẮC SINH TỒN — RÚT GỐC KHI X2:
+     Ngay khi tài khoản đạt mốc x2 (+100% vốn ban đầu), RÚT NGAY 100%
+     tiền gốc về ví. Phần vốn lãi còn lại tiếp tục để bot chạy và định kỳ
+     trích rút lãi mỗi khi tài khoản vượt đỉnh mới 50%-100%.
+========================================================================
