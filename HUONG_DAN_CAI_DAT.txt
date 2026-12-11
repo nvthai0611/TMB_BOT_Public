@@ -64,6 +64,9 @@ File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set
 - 4% mỗi lệnh và 9% tổng là trần rủi ro ước tính EA dùng để cấp lot.
   Mức lỗ thực tế và drawdown còn phụ thuộc vào trượt giá, khoảng
   trống giá và chuỗi giao dịch.
+- Với thiết lập bị chặn vì lot tối thiểu vượt ngân sách 3% balance,
+  bot có thể giữ SL ban đầu và chờ giá hồi tối đa 4 nến M15. Lệnh
+  chỉ được gửi khi giá và lot phù hợp với các kiểm tra rủi ro.
 - D2 có SL cứng dự phòng tại sàn. Khi EA hoạt động, D2 còn theo dõi
   ngưỡng cắt mềm của rổ. SL cứng đặt xa hơn ngưỡng cắt mềm.
 ========================================================================
