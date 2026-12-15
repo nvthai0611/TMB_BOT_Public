@@ -1,6 +1,6 @@
 ﻿========================================================================
 HƯỚNG DẪN CÀI ĐẶT VÀ VẬN HÀNH BOT TMB_QUANT
-File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set
+File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set | Fixed Risk M15
 ========================================================================
 
 1. YÊU CẦU TÀI KHOẢN VÀ MÔI TRƯỜNG CHẠY
@@ -53,7 +53,7 @@ File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set
 ------------------------------------------------------------------------
 - Bấm Ctrl+R, chọn TMB_QUANT, XAUUSDc và M15. Nạp TMB_QUANT.set,
   chọn Every tick based on real ticks và chọn kỳ kiểm thử.
-  Cấu hình đối chứng dùng số dư ban đầu 10.000 USC.
+  Bài kiểm chứng Fixed Risk dùng số dư ban đầu 1.000 USC.
 - Nếu báo lỗi WebRequest hoặc Err=4014, kiểm tra URL và quyền ở Bước 1.
 - Nếu báo license không hợp lệ, gửi đúng Account ID cho Admin kiểm tra.
 - Nếu EA chưa vào lệnh, kiểm tra đúng M15, InpEnableTrading, quyền
@@ -64,9 +64,14 @@ File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set
 - 4% mỗi lệnh và 9% tổng là trần rủi ro ước tính EA dùng để cấp lot.
   Mức lỗ thực tế và drawdown còn phụ thuộc vào trượt giá, khoảng
   trống giá và chuỗi giao dịch.
-- Với thiết lập bị chặn vì lot tối thiểu vượt ngân sách 3% balance,
-  bot có thể giữ SL ban đầu và chờ giá hồi tối đa 4 nến M15. Lệnh
-  chỉ được gửi khi giá và lot phù hợp với các kiểm tra rủi ro.
+- Nhánh ◇ tính lot theo ngân sách 3% số dư và khoảng cách SL, đồng
+  thời áp trần 4% mỗi lệnh và 9% tổng theo equity. Lot có thể tăng
+  khi vốn tăng. Sàn còn áp bước lot, lot tối thiểu và ký quỹ.
+- Trailing M15 bắt đầu theo dõi khi giá đi thuận ít nhất 5 giá và
+  đạt 0,5R. R là khoảng cách từ giá khớp đến SL ban đầu. EA siết
+  theo đáy cao hơn hoặc đỉnh thấp hơn đã xác nhận trên M15.
+- Các tài khoản có số dư hoặc vị thế khác nhau có thể khớp danh
+  sách lệnh khác nhau vì ngân sách còn lại khác nhau.
 - D2 có SL cứng dự phòng tại sàn. Khi EA hoạt động, D2 còn theo dõi
   ngưỡng cắt mềm của rổ. SL cứng đặt xa hơn ngưỡng cắt mềm.
 ========================================================================
