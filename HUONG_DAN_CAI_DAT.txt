@@ -1,6 +1,6 @@
 ﻿========================================================================
 HƯỚNG DẪN CÀI ĐẶT VÀ VẬN HÀNH BOT TMB_QUANT
-File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set | Fixed Risk M15
+File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set | Fixed Risk M15 +15
 ========================================================================
 
 1. YÊU CẦU TÀI KHOẢN VÀ MÔI TRƯỜNG CHẠY
@@ -67,9 +67,10 @@ File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set | Fixed Risk M15
 - Nhánh ◇ tính lot theo ngân sách 3% số dư và khoảng cách SL, đồng
   thời áp trần 4% mỗi lệnh và 9% tổng theo equity. Lot có thể tăng
   khi vốn tăng. Sàn còn áp bước lot, lot tối thiểu và ký quỹ.
-- Trailing M15 bắt đầu theo dõi khi giá đi thuận ít nhất 5 giá và
-  đạt 0,5R. R là khoảng cách từ giá khớp đến SL ban đầu. EA siết
-  theo đáy cao hơn hoặc đỉnh thấp hơn đã xác nhận trên M15.
+- Khi nhánh ◇ đi thuận 15 giá, EA kéo SL về giá vào nếu sàn cho
+  phép. Trailing theo cấu trúc M15 vẫn hoạt động.
+- Tín hiệu SELL dùng quy tắc gốc. Nhánh ◇ giữ toàn bộ khối lượng
+  cho tới khi lệnh thoát.
 - Các tài khoản có số dư hoặc vị thế khác nhau có thể khớp danh
   sách lệnh khác nhau vì ngân sách còn lại khác nhau.
 - D2 có SL cứng dự phòng tại sàn. Khi EA hoạt động, D2 còn theo dõi
