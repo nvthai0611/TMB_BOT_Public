@@ -1,4 +1,4 @@
-InpEnableTrading=false
+InpEnableTrading=true
 InpPresetRelPath=
 InpMagicBase=20264610
 InpQuantAuxMagic=43014610
@@ -99,4 +99,7 @@ InpD2MaxLayers=2
 InpD3MaxLayers=2
 InpEntrySLRiskPct=4.0
 InpPortfolioSLRiskPct=9.0
-InpAuxExitMode=1
+InpAuxExitMode=3
+InpAuxLockStartR=0.50
+InpAuxLockTrendPct=35.0
+InpAuxLockWeakPct=60.0

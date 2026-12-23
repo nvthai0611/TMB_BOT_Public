@@ -1,6 +1,6 @@
 ﻿========================================================================
 HƯỚNG DẪN CÀI ĐẶT VÀ VẬN HÀNH BOT TMB_QUANT
-File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set | Fixed Risk M15 +15
+File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set | H1 Runner (mode 3)
 ========================================================================
 
 1. YÊU CẦU TÀI KHOẢN VÀ MÔI TRƯỜNG CHẠY
@@ -28,7 +28,8 @@ File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set | Fixed Risk M15 +15
 3) Mở Navigator (Ctrl+N), nhấp phải Expert Advisors > Refresh.
 4) Kéo TMB_QUANT vào biểu đồ XAUUSDc M15.
 5) Tại Inputs, bấm Load và chọn TMB_QUANT.set. Preset để
-   InpEnableTrading = false khi mới nạp.
+   InpEnableTrading = false khi mới nạp và InpAuxExitMode = 3.
+   Nếu cập nhật một chart cũ, nạp lại preset để áp dụng mode 3.
 6) Khi sẵn sàng giao dịch, đặt InpEnableTrading = true. Bật
    Allow Algo Trading ở tab Common và nút Algo Trading trên thanh MT5.
 
@@ -67,8 +68,9 @@ File bot TMB_QUANT.ex5 | Preset TMB_QUANT.set | Fixed Risk M15 +15
 - Nhánh ◇ tính lot theo ngân sách 3% số dư và khoảng cách SL, đồng
   thời áp trần 4% mỗi lệnh và 9% tổng theo equity. Lot có thể tăng
   khi vốn tăng. Sàn còn áp bước lot, lot tối thiểu và ký quỹ.
-- Khi nhánh ◇ đi thuận 15 giá, EA kéo SL về giá vào nếu sàn cho
-  phép. Trailing theo cấu trúc M15 vẫn hoạt động.
+- Mode 3 của nhánh ◇ dùng H1 để giữ lệnh chạy và dời SL theo ATR.
+  Khi H1 mất đồng thuận, EA có thể chốt phần lời còn lại theo tín
+  hiệu phá biên đã xác nhận trên M15. Kết quả tùy giá khớp và phí.
 - Tín hiệu SELL dùng quy tắc gốc. Nhánh ◇ giữ toàn bộ khối lượng
   cho tới khi lệnh thoát.
 - Các tài khoản có số dư hoặc vị thế khác nhau có thể khớp danh
